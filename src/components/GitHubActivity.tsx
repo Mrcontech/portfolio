@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { cells, monthLabels, WEEKS, DAYS, type Cell } from '../data/contributions'
+import * as fallback from '../data/contributions'
+import type { Cell } from '../data/contributions'
 import { SectionHeading } from './primitives'
 
 const CELL = 12
@@ -54,15 +55,57 @@ interface Tip {
  * month, weekday labels at row*15+6, and a floating tooltip pinned above the
  * hovered cell (`translate(-50%,-100%) translateY(-8px)`).
  */
+interface CalendarData {
+  weeks: number
+  total: number
+  cells: Cell[]
+  monthLabels: { label: string; week: number }[]
+  updatedAt?: string
+}
+
+const DAYS = fallback.DAYS
+const FALLBACK: CalendarData = {
+  weeks: fallback.WEEKS,
+  total: fallback.TOTAL_CONTRIBUTIONS,
+  cells: fallback.cells,
+  monthLabels: fallback.monthLabels,
+}
+
+/**
+ * Live calendar from /api/contributions (GitHub, refreshed hourly), with the
+ * committed snapshot shown first and kept if the request fails.
+ */
+function useContributions() {
+  const [data, setData] = useState<CalendarData>(FALLBACK)
+  const [live, setLive] = useState(false)
+  useEffect(() => {
+    let off = false
+    fetch('/api/contributions')
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((d: CalendarData) => {
+        if (!off && Array.isArray(d.cells) && d.cells.length) {
+          setData(d)
+          setLive(true)
+        }
+      })
+      .catch(() => {})
+    return () => {
+      off = true
+    }
+  }, [])
+  return { ...data, live }
+}
+
 export function GitHubActivity() {
   const scroller = useRef<HTMLDivElement>(null)
   const [tip, setTip] = useState<Tip | null>(null)
+  const { cells, monthLabels, weeks: WEEKS, total, live } = useContributions()
 
   // Land scrolled fully right, showing the most recent weeks — as the reference does.
   useEffect(() => {
     const el = scroller.current
     if (el) el.scrollLeft = el.scrollWidth - el.clientWidth
-  }, [])
+  }, [cells])
 
   const show = (e: React.MouseEvent<HTMLDivElement>, c: Cell) => {
     const r = e.currentTarget.getBoundingClientRect()
@@ -145,6 +188,11 @@ export function GitHubActivity() {
           </div>
         </div>
       </div>
+
+      <p className="mt-2 flex items-center gap-2 px-1 font-mono text-[11px] text-muted-foreground">
+        <span className={`inline-block size-1.5 rounded-full ${live ? 'bg-[#8da7ff]' : 'bg-neutral-500'}`} />
+        {total.toLocaleString('en-US')} contributions · {live ? 'live from GitHub' : 'snapshot'}
+      </p>
 
       {/* floating tooltip */}
       <div

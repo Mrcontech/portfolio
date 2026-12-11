@@ -1,111 +1,145 @@
 import { useEffect, useState } from 'react'
+import { useScrollProgress } from '../hooks/useScrollProgress'
+import { Logo } from './Logo'
 
 const navItems = [
-  { index: '01', label: 'Experience', mobileLabel: 'Work', href: '#experience', id: 'experience' },
-  { index: '02', label: 'Projects', mobileLabel: 'Builds', href: '#projects', id: 'projects' },
-  { index: '03', label: 'Connect', mobileLabel: 'Hello', href: '#connect', id: 'connect' },
+  { index: '01', label: 'Experience', short: 'work', id: 'experience' },
+  { index: '02', label: 'Projects', short: 'builds', id: 'projects' },
+  { index: '03', label: 'Connect', short: 'hello', id: 'connect' },
 ]
 
-export function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
+/** Which section is in view: 'top' near the start, otherwise a navItems id. */
+function useActiveSection() {
   const [active, setActive] = useState('top')
 
   useEffect(() => {
-    const update = () => {
-      setScrolled(window.scrollY > 28)
+    const onScroll = () => {
       if (window.scrollY < 160) setActive('top')
     }
-    update()
-    window.addEventListener('scroll', update, { passive: true })
-    return () => window.removeEventListener('scroll', update)
-  }, [])
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
 
-  useEffect(() => {
     const sections = navItems
       .map((item) => document.getElementById(item.id))
-      .filter((section): section is HTMLElement => section !== null)
-
+      .filter((s): s is HTMLElement => s !== null)
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
-          .filter((entry) => entry.isIntersecting)
+          .filter((e) => e.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-        if (visible) setActive(visible.target.id)
+        if (visible && window.scrollY >= 160) setActive(visible.target.id)
       },
       { rootMargin: '-24% 0px -58% 0px', threshold: [0, 0.15, 0.4] },
     )
+    sections.forEach((s) => observer.observe(s))
 
-    sections.forEach((section) => observer.observe(section))
-    return () => observer.disconnect()
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      observer.disconnect()
+    }
   }, [])
+
+  return [active, setActive] as const
+}
+
+
+/** Live Lagos time, refreshed every 20s. */
+function useLagosClock() {
+  const read = () => {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Africa/Lagos',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).formatToParts(new Date())
+    const h = Number(parts.find((p) => p.type === 'hour')?.value ?? 0)
+    const m = parts.find((p) => p.type === 'minute')?.value ?? '00'
+    return { time: `${String(h).padStart(2, '0')}:${m}`, night: h >= 20 || h < 6 }
+  }
+  const [now, setNow] = useState(read)
+  useEffect(() => {
+    const id = setInterval(() => setNow(read()), 20_000)
+    return () => clearInterval(id)
+  }, [])
+  return now
+}
+
+/**
+ * Site navbar: a thin terminal-style status line. Shows the section in view
+ * as a path and the live Lagos time; the dot reads 'shipping' after 8pm.
+ * Its bottom edge is a tick ruler whose marker tracks scroll progress.
+ */
+export function Navbar() {
+  const [active, setActive] = useActiveSection()
+  const progress = useScrollProgress()
+  const { time, night } = useLagosClock()
 
   return (
     <>
-      <div aria-hidden="true" className="h-14 sm:h-16" />
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-[180] h-14 px-0 sm:h-16 sm:px-4">
+      <div aria-hidden="true" className="h-11" />
+      <header className="fixed inset-x-0 top-0 z-[180] bg-background/85 backdrop-blur-md">
         <nav
           aria-label="Primary navigation"
-          data-scrolled={scrolled}
-          className={`pointer-events-auto mx-auto flex items-center justify-between overflow-hidden transition-[max-width,height,margin,border-radius,background-color,box-shadow,border-color,padding] duration-500 ease-[var(--expo-out)] ${
-            scrolled
-              ? 'mt-2 h-12 max-w-[44rem] rounded-full border border-border/80 bg-background/82 px-2 shadow-[0_16px_48px_rgba(0,0,0,0.13)] backdrop-blur-xl sm:mt-3 sm:px-3 dark:shadow-[0_16px_48px_rgba(0,0,0,0.42)]'
-              : 'h-14 max-w-none rounded-none border-b border-border/70 bg-background/92 px-3 sm:h-16 sm:px-8'
-          }`}
+          className="mx-auto flex h-11 w-[92vw] items-center justify-between gap-3 font-mono text-[11px] sm:w-[calc(50vw+48px)] sm:text-xs"
         >
-          <a
-            href="#top"
-            onClick={() => setActive('top')}
-            aria-label="Back to top"
-            className="group flex shrink-0 items-center gap-2 rounded-full py-1 pr-2 text-foreground sm:gap-2.5"
-          >
-            <span className="relative grid size-7 place-items-center rounded-full border border-foreground/20 bg-foreground text-[9px] font-semibold tracking-[-0.04em] text-background transition-transform duration-300 group-hover:rotate-[-8deg]">
-              OE
-              <span className="absolute -right-0.5 -top-0.5 size-2 rounded-full border-2 border-background bg-[#8fdf9b]" />
-            </span>
-            <span className="hidden font-serif text-lg leading-none tracking-[-0.02em] min-[360px]:inline sm:text-xl">
-              Mrcontech
+          <a href="#top" onClick={() => setActive('top')} className="flex items-center gap-2 text-foreground">
+            <Logo night={night} className="size-[22px] shrink-0" />
+            <span>mrcontech</span>
+            <span className="hidden text-muted-foreground min-[420px]:inline">
+              — {night ? 'shipping' : 'online'}
             </span>
           </a>
 
-          <div className="relative flex h-9 items-stretch overflow-hidden rounded-full border border-border/70 bg-foreground/[0.035] p-0.5 dark:bg-white/[0.045]">
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute left-3 right-3 top-1/2 h-px -translate-y-1/2 bg-border/70"
-            />
+          <div className="flex items-center gap-3 sm:gap-5">
             {navItems.map((item) => {
-              const isActive = active === item.id
+              const on = active === item.id
               return (
                 <a
-                  key={item.href}
-                  href={item.href}
+                  key={item.id}
+                  href={`#${item.id}`}
                   onClick={() => setActive(item.id)}
-                  aria-current={isActive ? 'location' : undefined}
-                  className={`group relative z-10 flex items-center gap-1.5 rounded-full px-2 transition-all duration-300 sm:gap-2 sm:px-3 ${
-                    isActive
-                      ? 'bg-foreground text-background shadow-sm'
-                      : 'text-muted-foreground hover:bg-background hover:text-foreground'
+                  aria-current={on ? 'location' : undefined}
+                  className={`relative py-1 transition-colors ${
+                    on ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
+                  <span className="text-muted-foreground/60">~/</span>
+                  {item.short}
                   <span
-                    className={`grid size-4 place-items-center rounded-full font-mono text-[7px] leading-none transition-colors ${
-                      isActive
-                        ? 'bg-background/15 text-background'
-                        : 'border border-border bg-background text-muted-foreground'
+                    className={`absolute inset-x-0 -bottom-px h-px origin-left bg-foreground transition-transform duration-500 ease-[var(--expo-out)] ${
+                      on ? 'scale-x-100' : 'scale-x-0'
                     }`}
-                  >
-                    {item.index}
-                  </span>
-                  <span className="text-[9px] font-semibold uppercase tracking-[0.12em] sm:hidden">
-                    {item.mobileLabel}
-                  </span>
-                  <span className="hidden text-[10px] font-semibold uppercase tracking-[0.13em] sm:inline">
-                    {item.label}
-                  </span>
+                  />
                 </a>
               )
             })}
           </div>
+
+          <span className="hidden tabular-nums text-muted-foreground md:inline">
+            {time} WAT · {night ? 'night' : 'day'}
+          </span>
         </nav>
+
+        {/* ruler edge + scroll marker */}
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-2">
+          <div
+            className="absolute inset-x-0 bottom-0 h-1"
+            style={{ backgroundImage: 'repeating-linear-gradient(90deg, var(--color-muted-foreground) 0 1px, transparent 1px 8px)', opacity: 0.3 }}
+          />
+          <div
+            className="absolute inset-x-0 bottom-0 h-2"
+            style={{ backgroundImage: 'repeating-linear-gradient(90deg, var(--color-muted-foreground) 0 1px, transparent 1px 80px)', opacity: 0.6 }}
+          />
+          <div className="absolute inset-x-0 bottom-0 h-px bg-border" />
+          <div
+            className="absolute bottom-0 left-0 h-px bg-gradient-to-r from-[#a6c9a9] to-[#8da7ff]"
+            style={{ width: `${progress * 100}%` }}
+          />
+          <span
+            className="absolute -bottom-px h-3 w-0.5 -translate-x-1/2 rounded-full bg-[#8da7ff]"
+            style={{ left: `${progress * 100}%` }}
+          />
+        </div>
       </header>
     </>
   )

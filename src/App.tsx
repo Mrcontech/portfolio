@@ -13,11 +13,8 @@ import { Connect } from './components/Connect'
 import { DotField } from './components/patterns'
 import { Navbar } from './components/Navbar'
 import { experience, connect } from './data/site'
-import { useScrollProgress } from './hooks/useScrollProgress'
 
 export default function App() {
-  const progress = useScrollProgress()
-
   // Lenis smooth scroll — the reference ships it (html carries the `lenis` class)
   useEffect(() => {
     const lenis = new Lenis()
@@ -88,12 +85,6 @@ export default function App() {
       </div>
 
       <Footer />
-
-      {/* bottom scroll-progress bar */}
-      <div
-        className="fixed inset-x-0 bottom-0 z-50 h-0.5 origin-left bg-gradient-to-r from-[#a6c9a9] to-[#8da7ff]"
-        style={{ transform: `scaleX(${progress})` }}
-      />
 
       {/* progressive blur strip along the bottom edge (desktop) */}
       <GradualBlur />

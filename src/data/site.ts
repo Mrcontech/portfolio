@@ -2,12 +2,8 @@
  * ---------------------------------------------------------------------------
  * ALL CONTENT LIVES HERE. Edit this file to change anything on the site.
  * ---------------------------------------------------------------------------
- * Content sourced from the live portfolio at mrcontech.vercel.app.
- *
- * TODO(you): two sections still need real input —
- *   1. `experience` is empty (the section hides itself until you add roles).
- *   2. Projects 4–8 have short descriptions inferred from their titles;
- *      replace them with real copy. Dates/status are marked TBC.
+ * Sources: the resume (public/resume.pdf) and each project's own live site.
+ * Dates still marked 'TBC' are unknown; replace them with the real year.
  */
 
 export interface ExperienceItem {
@@ -54,7 +50,7 @@ export const profile = {
   verified: true,
   // Must stay on ONE line at 390px beside the avatar. Measured: the slot is
   // 209px there, and this renders at 179px. Keep any replacement under ~205px.
-  tagline: 'engineer, founder, night-shipper',
+  tagline: 'founder, engineer, night-shipper',
   avatar: '/img/profile-avatar.png',
   avatarAlt: 'Okereke Excellence profile picture',
   ctaLabel: 'Book A Call!',
@@ -176,46 +172,34 @@ export const projectTabs: ProjectTab[] = [
     label: 'Web Apps',
     projects: [
       {
-        title: 'AuraCargo',
-        date: '2025',
-        status: 'Completed',
-        // NOTE: your resume lists this stack as Next.js/Node/PostgreSQL/Prisma,
-        // while your portfolio site lists React/Firebase/Express/MongoDB.
-        // Using the resume's. Tell me which is right.
-        description:
-          'Full-stack logistics MVP with comprehensive admin and user dashboards for end-to-end shipment tracking, management and reporting.',
-        tags: ['Next.js', 'Node.js', 'PostgreSQL', 'Prisma', 'Tailwind CSS'],
-        image: '/img/auracargo-dashboard.png',
-        links: [{ label: 'Live', href: 'https://auracarg.vercel.app', variant: 'rainbow' }],
-      },
-      {
-        title: 'Clueyflow AI',
-        date: '2025',
-        status: 'Completed',
-        description:
-          'Full-stack TTS and STT SaaS using AI for advanced text-to-speech and real-time speech-to-text, with fast conversion speeds and a clean user experience.',
-        tags: ['Next.js', 'Node.js', 'OpenAI API', 'WebSockets', 'Tailwind CSS'],
-        image: '/img/clueyflow-ai.png',
-        links: [{ label: 'Live', href: 'https://clueyflow.vercel.app', variant: 'rainbow' }],
-      },
-      {
-        title: 'Africonect',
+        title: 'Lease Ventures',
         date: '2026',
-        status: 'In Production',
+        status: 'Completed',
         description:
-          'Content marketing tailored for African businesses. An AI content platform that creates regionally relevant, multilingual content with culturally-aware validation.',
-        tags: ['Next.js', 'OpenAI', 'TensorFlow', 'Python', 'React'],
-        image: '/img/africonect.png',
-        links: [{ label: 'Live', href: 'https://africonect.vercel.app', variant: 'rainbow' }],
+          'Leaseability and match engine built for Max Scott Property that connects landlords with supported-living care providers. Enter a postcode, compare the evidence on each provider and manage outreach in one place.',
+        tags: ['Next.js', 'TypeScript', 'PostgreSQL'],
+        image: '/img/lease-ventures.webp',
+        links: [{ label: 'Live', href: 'https://lease-iq.co', variant: 'rainbow' }],
       },
       {
-        title: 'MPS AI',
-        date: 'TBC',
+        title: 'AuditPulse',
+        date: '2026',
         status: 'Completed',
-        description: 'An AI-powered web application.\nReplace this with the real description.',
-        tags: ['Next.js', 'React', 'TypeScript'],
-        image: '/img/mps-ai.png',
-        links: [{ label: 'Live', href: 'https://mps-ai.vercel.app', variant: 'rainbow' }],
+        description:
+          'AI-powered website audit strategist that scans a site for performance, security, content gaps and broken links, tracks progress over time and benchmarks it against competitors, with fix-it checklists and PDF reports.',
+        tags: ['React', 'PostgreSQL', 'Claude AI', 'Stripe'],
+        image: '/img/auditpulse.webp',
+        links: [{ label: 'Live', href: 'https://audit-pulse2-0.vercel.app', variant: 'rainbow' }],
+      },
+      {
+        title: 'Property Investment Compass',
+        date: '2026',
+        status: 'Completed',
+        description:
+          'AI-powered property investment diagnostic for Why Property, a Max Scott Property sub-brand. Investors answer a short questionnaire and get their investor type, strategy fit and a personalised 90-day action plan.',
+        tags: ['React', 'PostgreSQL', 'Claude AI'],
+        image: '/img/property-compass.webp',
+        links: [{ label: 'Live', href: 'https://property-compass-zeta.vercel.app', variant: 'rainbow' }],
       },
     ],
   },
@@ -227,17 +211,19 @@ export const projectTabs: ProjectTab[] = [
         title: 'DEJAK',
         date: 'TBC',
         status: 'Completed',
-        description: 'An NFT platform.\nReplace this with the real description.',
-        tags: ['Next.js', 'React', 'TypeScript'],
+        description:
+          'Site for DEJAK, an AI “degen” trading character on Solana that trades live from creator fees and shares results with holders. Covers the live trading portfolio, fee split, holder leaderboard and FAQ.',
+        tags: ['Next.js', 'React', 'Tailwind CSS', 'Solana'],
         image: '/img/dejak-nft.png',
         links: [{ label: 'Live', href: 'https://dejak.vercel.app', variant: 'rainbow' }],
       },
       {
         title: 'BadApe Club',
-        date: 'TBC',
+        date: '2025',
         status: 'Completed',
-        description: 'An NFT collection site.\nReplace this with the real description.',
-        tags: ['Next.js', 'React', 'Tailwind CSS'],
+        description:
+          'Launch site for BadApe, a 10,000-piece meme NFT collection on Ethereum, with collection gallery, roadmap, about page and a mint flow.',
+        tags: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'shadcn/ui'],
         image: '/img/badape-club.png',
         links: [{ label: 'Live', href: 'https://badape.vercel.app', variant: 'rainbow' }],
       },
@@ -245,7 +231,8 @@ export const projectTabs: ProjectTab[] = [
         title: 'CoinOrbit',
         date: 'TBC',
         status: 'Completed',
-        description: 'A crypto platform.\nReplace this with the real description.',
+        description:
+          'Landing site for CoinOrbit, an AI-powered crypto investing platform, with feature, pricing and about sections built to turn visitors into sign-ups.',
         tags: ['Next.js', 'React', 'TypeScript'],
         image: '/img/coinorbit-crypto.png',
         links: [{ label: 'Live', href: 'https://coinorbit.vercel.app', variant: 'rainbow' }],
@@ -260,7 +247,8 @@ export const projectTabs: ProjectTab[] = [
         title: 'Vixcz',
         date: 'TBC',
         status: 'Completed',
-        description: 'A video platform.\nReplace this with the real description.',
+        description:
+          'Marketing site for VixcZ, an AI video creation tool that turns ideas into polished videos in minutes, with product, solutions and pricing pages.',
         tags: ['Next.js', 'React', 'TypeScript'],
         image: '/img/vixcz-video.png',
         links: [{ label: 'Live', href: 'https://vixcz.vercel.app', variant: 'rainbow' }],
@@ -276,16 +264,6 @@ export const projectTabs: ProjectTab[] = [
     id: 'saas-tools',
     label: 'SaaS & Tools',
     projects: [
-      {
-        title: 'AuditPulse',
-        date: 'TBC',
-        status: 'Completed',
-        description:
-          'AI-powered website audit copilot that scans for broken links, content gaps, performance issues, security vulnerabilities and market opportunities. Delivers prioritised, actionable insights with PDF export.',
-        tags: ['Next.js', 'Node.js', 'Supabase', 'PostgreSQL', 'OpenAI API'],
-        image: '/img/ph-auditpulse.svg',
-        links: [],
-      },
       {
         title: 'Tweetify',
         date: 'TBC',
