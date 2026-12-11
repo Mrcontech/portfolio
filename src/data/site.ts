@@ -204,105 +204,28 @@ export const projectTabs: ProjectTab[] = [
     ],
   },
   {
-    id: 'web3',
-    label: 'Web3',
-    projects: [
-      {
-        title: 'DEJAK',
-        date: 'TBC',
-        status: 'Completed',
-        description:
-          'Site for DEJAK, an AI “degen” trading character on Solana that trades live from creator fees and shares results with holders. Covers the live trading portfolio, fee split, holder leaderboard and FAQ.',
-        tags: ['Next.js', 'React', 'Tailwind CSS', 'Solana'],
-        image: '/img/dejak-nft.png',
-        links: [{ label: 'Live', href: 'https://dejak.vercel.app', variant: 'rainbow' }],
-      },
-      {
-        title: 'BadApe Club',
-        date: '2025',
-        status: 'Completed',
-        description:
-          'Launch site for BadApe, a 10,000-piece meme NFT collection on Ethereum, with collection gallery, roadmap, about page and a mint flow.',
-        tags: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'shadcn/ui'],
-        image: '/img/badape-club.png',
-        links: [{ label: 'Live', href: 'https://badape.vercel.app', variant: 'rainbow' }],
-      },
-      {
-        title: 'CoinOrbit',
-        date: 'TBC',
-        status: 'Completed',
-        description:
-          'Landing site for CoinOrbit, an AI-powered crypto investing platform, with feature, pricing and about sections built to turn visitors into sign-ups.',
-        tags: ['Next.js', 'React', 'TypeScript'],
-        image: '/img/coinorbit-crypto.png',
-        links: [{ label: 'Live', href: 'https://coinorbit.vercel.app', variant: 'rainbow' }],
-      },
-    ],
-  },
-  {
-    id: 'media',
-    label: 'Media ✧',
-    projects: [
-      {
-        title: 'Vixcz',
-        date: 'TBC',
-        status: 'Completed',
-        description:
-          'Marketing site for VixcZ, an AI video creation tool that turns ideas into polished videos in minutes, with product, solutions and pricing pages.',
-        tags: ['Next.js', 'React', 'TypeScript'],
-        image: '/img/vixcz-video.png',
-        links: [{ label: 'Live', href: 'https://vixcz.vercel.app', variant: 'rainbow' }],
-      },
-    ],
-  },
-  {
-    /**
-     * From your resume. Descriptions and stacks are real; the preview images are
-     * generated placeholders because these aren't on your portfolio site.
-     * Drop real screenshots into public/img/ and update `image` to finish them.
-     */
     id: 'saas-tools',
-    label: 'SaaS & Tools',
+    label: 'SaaS & Tools ✧',
     projects: [
       {
-        title: 'Tweetify',
-        date: 'TBC',
+        title: 'Lease Ventures',
+        date: '2026',
         status: 'Completed',
         description:
-          'Full-stack AI Twitter content planner that auto-generates 7 days of optimised tweet ideas per session, including hooks, thread structures and visual prompt suggestions tailored to your niche.',
-        tags: ['Next.js', 'Supabase', 'OpenAI API', 'PostgreSQL', 'Tailwind CSS'],
-        image: '/img/ph-tweetify.svg',
-        links: [],
+          'Leaseability and match engine built for Max Scott Property that connects landlords with supported-living care providers. Enter a postcode, compare the evidence on each provider and manage outreach in one place.',
+        tags: ['Next.js', 'TypeScript', 'PostgreSQL'],
+        image: '/img/lease-ventures.webp',
+        links: [{ label: 'Live', href: 'https://lease-iq.co', variant: 'rainbow' }],
       },
       {
-        title: 'Swiftx',
-        date: 'TBC',
+        title: 'AuditPulse',
+        date: '2026',
         status: 'Completed',
         description:
-          'AI-powered Chrome extension that generates contextually relevant social media replies and repurposes content across platforms, helping creators grow engagement without manual effort.',
-        tags: ['Chrome Extensions API', 'JavaScript', 'OpenAI API', 'REST APIs'],
-        image: '/img/ph-swiftx.svg',
-        links: [],
-      },
-      {
-        title: 'Inspectlens',
-        date: 'TBC',
-        status: 'Completed',
-        description:
-          'Chrome extension giving developers one-click access to any site’s CSS, colour palette, typography, images, SVGs and animation files, turning UI inspection and asset extraction into a fast visual workflow.',
-        tags: ['Chrome Extensions API', 'JavaScript', 'CSS'],
-        image: '/img/ph-inspectlens.svg',
-        links: [],
-      },
-      {
-        title: 'Terrastay',
-        date: 'TBC',
-        status: 'Completed',
-        description:
-          'Mobile-first real estate marketplace connecting students with verified, campus-adjacent lodges. Features listing management, search filtering and landlord verification workflows.',
-        tags: ['React Native', 'Node.js', 'MongoDB', 'REST APIs'],
-        image: '/img/ph-terrastay.svg',
-        links: [],
+          'AI-powered website audit strategist that scans a site for performance, security, content gaps and broken links, tracks progress over time and benchmarks it against competitors, with fix-it checklists and PDF reports.',
+        tags: ['React', 'PostgreSQL', 'Claude AI', 'Stripe'],
+        image: '/img/auditpulse.webp',
+        links: [{ label: 'Live', href: 'https://audit-pulse2-0.vercel.app', variant: 'rainbow' }],
       },
     ],
   },
